@@ -1,0 +1,9 @@
+model,grid,selected
+Random Forest,"n_estimators: [200]; max_depth: [None, 10]; min_samples_leaf: [1, 2, 4]; max_features: ['sqrt', 'log2']",max_depth = 10; max_features = sqrt; min_samples_leaf = 1; n_estimators = 200
+CatBoost,"iterations: [500]; depth: [4, 6, 8]; learning_rate: [0.03, 0.1]",depth = 4; iterations = 500; learning_rate = 0.1
+XGBoost,"n_estimators: [200, 500]; max_depth: [3, 5, 7]; learning_rate: [0.05, 0.1]; subsample: [0.8, 1.0]",learning_rate = 0.05; max_depth = 3; n_estimators = 500; subsample = 1.0
+SVM,"C: [0.1, 1, 10, 100]; gamma: ['scale', 0.01, 0.1]",C = 10; gamma = scale
+Logistic Regression,"C: [0.01, 0.1, 1, 10, 100]; penalty: ['l1', 'l2']",C = 1; penalty = l1
+MLP,"hidden_layer_sizes: [(32,), (64, 32)]; alpha: [0.0001, 0.001, 0.01]; learning_rate_init: [0.001, 0.01]","alpha = 0.01; hidden_layer_sizes = (32,); learning_rate_init = 0.001"
+KNN,"n_neighbors: [3, 5, 7, 9]; weights: ['uniform', 'distance']; metric: ['euclidean', 'manhattan']",metric = manhattan; n_neighbors = 3; weights = uniform
+GAM,pyGAM grid search,lam = 1000

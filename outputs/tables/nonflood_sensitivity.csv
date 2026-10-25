@@ -1,0 +1,19 @@
+sample,model,AUC (70/30 split),AUC (spatial-block CV)
+random non-flood,Random Forest,0.889,0.832
+random non-flood,CatBoost,0.9,0.821
+random non-flood,XGBoost,0.898,0.815
+random non-flood,SVM,0.86,0.817
+random non-flood,Logistic Regression,0.884,0.836
+random non-flood,MLP,0.878,0.817
+random non-flood,KNN,0.839,0.779
+random non-flood,GAM,0.894,0.836
+random non-flood,Elevation only (LR),0.777,
+elevation-matched non-flood,Random Forest,0.882,0.819
+elevation-matched non-flood,CatBoost,0.857,0.787
+elevation-matched non-flood,XGBoost,0.848,0.756
+elevation-matched non-flood,SVM,0.808,0.748
+elevation-matched non-flood,Logistic Regression,0.835,0.776
+elevation-matched non-flood,MLP,0.763,0.771
+elevation-matched non-flood,KNN,0.778,0.709
+elevation-matched non-flood,GAM,0.827,0.772
+elevation-matched non-flood,Elevation only (LR),0.518,

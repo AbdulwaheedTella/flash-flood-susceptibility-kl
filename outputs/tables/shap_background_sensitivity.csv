@@ -1,0 +1,16 @@
+model,background centroids,Spearman with 20 centroids,same top three
+SVM,10,0.991,True
+SVM,20,1.0,True
+SVM,50,0.982,True
+Logistic Regression,10,0.982,True
+Logistic Regression,20,1.0,True
+Logistic Regression,50,0.996,True
+MLP,10,0.991,True
+MLP,20,1.0,True
+MLP,50,0.991,True
+KNN,10,0.881,True
+KNN,20,1.0,True
+KNN,50,0.956,True
+GAM,10,0.996,True
+GAM,20,1.0,True
+GAM,50,1.0,True

@@ -1,0 +1,13 @@
+training share,flood points,model,AUC mean,AUC SD
+0.25,43,Random Forest,0.966,0.006
+0.25,43,Logistic Regression,0.963,0.007
+0.25,43,XGBoost,0.958,0.008
+0.5,87,Random Forest,0.967,0.004
+0.5,87,Logistic Regression,0.966,0.003
+0.5,87,XGBoost,0.956,0.009
+0.75,130,Random Forest,0.968,0.002
+0.75,130,Logistic Regression,0.967,0.001
+0.75,130,XGBoost,0.962,0.004
+1.0,174,Random Forest,0.97,0.0
+1.0,174,Logistic Regression,0.967,0.0
+1.0,174,XGBoost,0.965,0.0

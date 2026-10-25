@@ -1,0 +1,7 @@
+group,test points,accuracy (%),Brier score,flood points,flood points per km2
+high agreement,125,96.8,0.032,,
+low agreement,29,86.207,0.126,,
+High-agreement hotspot,71,,,68.0,0.877
+Low-agreement hotspot,13,,,11.0,0.146
+High-agreement low susceptibility,54,,,1.0,0.017
+Low-agreement low susceptibility,16,,,2.0,0.068

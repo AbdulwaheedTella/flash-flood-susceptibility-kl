@@ -1,0 +1,19 @@
+# Package versions used to produce the published results.
+# Other recent versions should work, but results can differ slightly between library versions.
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.16.3
+scikit-learn==1.8.0
+catboost==1.2.10
+xgboost==3.4.1
+pygam==0.12.0
+statsmodels==0.15.0
+rasterio==1.5.2
+geopandas==1.2.0
+shap==0.52.0
+SALib==1.6.0
+jenkspy==0.4.1
+joblib==1.5.3
+matplotlib==3.10.8
+pillow==12.3.0
+jupyterlab
