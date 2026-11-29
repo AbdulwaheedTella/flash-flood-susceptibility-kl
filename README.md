@@ -170,7 +170,9 @@ All result tables are in [`outputs/tables`](outputs/tables).
 1. Install Python 3.11 and the packages:
    ```bash
    pip install -r requirements.txt
+   pip install --no-deps SALib==1.5.2
    ```
+   SALib is installed separately because it asks for numpy 2.0 or later, while the saved run used numpy 1.26.4.
 2. Put the input data in the `data` folder as described in [`data/README.md`](data/README.md):
    ```
    data/points/FinalFloodPoints_512.shp   (with .shx, .dbf and .prj)

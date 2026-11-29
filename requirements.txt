@@ -11,9 +11,12 @@ statsmodels==0.14.5
 rasterio==1.4.3
 geopandas==0.14.4
 shap==0.48.0
-SALib==1.5.2
+multiprocess==0.70.19
 jenkspy==0.4.1
 joblib==1.5.2
 matplotlib==3.10.6
 pillow==10.4.0
 jupyterlab
+
+# SALib 1.5.2 was used with numpy 1.26.4 although it asks for numpy>=2.0, so install it separately:
+# pip install --no-deps SALib==1.5.2
