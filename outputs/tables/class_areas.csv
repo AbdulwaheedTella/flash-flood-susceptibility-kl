@@ -1,33 +1,33 @@
 model,scheme,breaks,low (km2),moderate (km2),high (km2),agreement with equal interval (%)
 Random Forest,equal interval,0.33 / 0.67,74.03,27.74,139.87,100.0
-Random Forest,fixed probability,0.33 / 0.67,74.03,27.74,139.87,100.0
+Random Forest,standard deviation,0.40 / 0.75,76.78,51.65,113.21,87.83
 Random Forest,quantile,0.49 / 0.82,80.46,80.63,80.55,72.79
 Random Forest,natural breaks,0.38 / 0.76,75.79,58.99,106.86,85.62
 CatBoost,equal interval,0.33 / 0.67,76.86,1.8,162.97,100.0
-CatBoost,fixed probability,0.33 / 0.67,76.86,1.8,162.97,100.0
+CatBoost,standard deviation,0.44 / 0.90,77.48,6.18,157.97,97.67
 CatBoost,quantile,0.82 / 0.99,80.55,80.55,80.55,65.14
 CatBoost,natural breaks,0.29 / 0.78,76.56,3.16,161.92,99.44
 XGBoost,equal interval,0.33 / 0.67,76.03,2.64,162.96,100.0
-XGBoost,fixed probability,0.33 / 0.67,76.03,2.64,162.96,100.0
+XGBoost,standard deviation,0.45 / 0.89,76.99,9.14,155.51,96.52
 XGBoost,quantile,0.78 / 0.99,80.55,80.54,80.55,64.8
 XGBoost,natural breaks,0.29 / 0.77,75.61,4.74,161.28,99.13
 SVM,equal interval,0.33 / 0.67,97.92,42.53,101.2,100.0
-SVM,fixed probability,0.33 / 0.67,97.92,42.53,101.2,100.0
+SVM,standard deviation,0.31 / 0.68,95.29,47.15,99.2,98.09
 SVM,quantile,0.21 / 0.79,80.55,80.55,80.54,84.27
 SVM,natural breaks,0.28 / 0.68,91.02,51.71,98.92,96.2
 Logistic Regression,equal interval,0.33 / 0.67,79.8,32.05,129.79,100.0
-Logistic Regression,fixed probability,0.33 / 0.67,79.81,32.08,129.75,99.98
+Logistic Regression,standard deviation,0.38 / 0.77,83.85,43.85,113.94,91.76
 Logistic Regression,quantile,0.34 / 0.89,80.55,80.55,80.55,79.31
 Logistic Regression,natural breaks,0.30 / 0.73,77.29,43.18,121.16,95.39
 MLP,equal interval,0.33 / 0.67,94.97,24.22,122.44,100.0
-MLP,fixed probability,0.33 / 0.67,94.97,24.22,122.44,100.0
+MLP,standard deviation,0.34 / 0.76,95.18,32.73,113.73,96.31
 MLP,quantile,0.16 / 0.94,80.55,80.55,80.55,76.69
 MLP,natural breaks,0.29 / 0.73,91.47,33.91,116.26,95.99
 KNN,equal interval,0.33 / 0.67,72.99,46.15,122.5,100.0
-KNN,fixed probability,0.33 / 0.67,72.99,46.15,122.5,100.0
+KNN,standard deviation,0.30 / 0.71,72.99,92.42,76.23,80.85
 KNN,quantile,0.33 / 0.67,72.99,46.15,122.5,100.0
 KNN,natural breaks,0.00 / 0.67,0.0,119.14,122.5,69.79
 GAM,equal interval,0.33 / 0.67,84.57,29.27,127.8,100.0
-GAM,fixed probability,0.33 / 0.67,84.57,29.27,127.8,100.0
+GAM,standard deviation,0.37 / 0.76,87.2,40.03,114.41,93.37
 GAM,quantile,0.28 / 0.90,80.55,80.55,80.55,78.78
 GAM,natural breaks,0.30 / 0.73,82.22,40.49,118.93,95.35

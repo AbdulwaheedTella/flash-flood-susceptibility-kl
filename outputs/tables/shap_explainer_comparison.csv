@@ -1,0 +1,3 @@
+model,"elevation share, TreeExplainer (%)","elevation share, KernelExplainer (%)",Spearman ρ of importances,same top three,"top three, TreeExplainer","top three, KernelExplainer"
+Random Forest,45.77,59.64,0.982,False,"Elevation, 3hourly, DistanceToRiver","Elevation, 3hourly, NDVI"
+XGBoost,51.825,78.4,0.916,False,"Elevation, TWI, MonthlyRainfall","Elevation, MonthlyRainfall, NDVI"

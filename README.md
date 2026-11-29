@@ -1,131 +1,154 @@
 # Flash Flood Susceptibility Mapping in Kuala Lumpur
 
-**A multi-model machine learning framework with uncertainty quantification and explainability**
+Code and results for the study *A multi-model machine learning framework with uncertainty quantification and
+explainability for flash flood susceptibility mapping*.
 
 ![Status](https://img.shields.io/badge/status-under%20peer%20review-orange)
-![Python](https://img.shields.io/badge/python-3.12%2B-blue)
+![Python](https://img.shields.io/badge/python-3.11-blue)
 ![Models](https://img.shields.io/badge/models-8-informational)
 ![Study area](https://img.shields.io/badge/study%20area-241.6%20km%C2%B2%20%40%2030%20m-success)
 
 > [!IMPORTANT]
-> **Confidential: manuscript under peer review.** This repository is shared privately with invited
-> reviewers and collaborators only. Please do not redistribute, cite or reuse the code, figures or
-> results until the paper is published. All rights reserved.
+> **Manuscript under peer review.** This repository is private and shared with invited people only.
+> Please do not redistribute or reuse the code, figures or results before the paper is published.
 
 <p align="center">
   <img src="outputs/figures/decision_matrix.png" width="440" alt="Susceptibility–uncertainty decision matrix for Kuala Lumpur">
-  <br><em>Susceptibility–uncertainty decision matrix: where flash flood hotspots are robust to model choice and sampling, and where they are not.</em>
+  <br><em>Susceptibility–uncertainty decision matrix of the main analysis.</em>
 </p>
-
----
 
 ## At a glance
 
 | | |
 |---|---|
-| **Problem** | Flash floods are the most frequent hydro-hazard in Kuala Lumpur, yet susceptibility maps are usually built with a single model and presented without any measure of how much they can be trusted. |
-| **Approach** | Eight machine learning models are trained on the same inventory and their disagreement and sampling variability are turned into a pixel-level uncertainty map, which is crossed with susceptibility to give a decision matrix for planners. |
-| **Data** | 512 inventory points (256 flash flood locations from DID Malaysia annual flood reports, 2017–2025, and 256 non-flood points), 14 conditioning factors on a 30 m grid (254,799 pixels). |
-| **Models** | Random Forest, CatBoost, XGBoost, SVM, Logistic Regression, MLP, KNN, GAM |
-| **Methods** | VIF screening · grid search with 10-fold CV · bootstrap AUC CIs and DeLong tests · inter-model and bootstrap uncertainty · law of total variance · spatial-block, temporal and alternative-sample validation · calibration · SHAP · Sobol sensitivity analysis |
-| **Stack** | Python, scikit-learn, CatBoost, XGBoost, pyGAM, SHAP, SALib, rasterio, GeoPandas, statsmodels |
+| **Aim** | Map flash flood susceptibility with eight machine learning models, quantify how much the models and the training sample affect the map, and explain what drives the predictions. |
+| **Data** | 512 inventory points (256 flash flood locations from DID Malaysia annual flood reports, 2017–2025, and 256 non-flood points) and 14 conditioning factors on a 30 m grid (254,799 pixels). |
+| **Models** | Random Forest, CatBoost, XGBoost, SVM, logistic regression, MLP, KNN, GAM |
+| **Methods** | VIF screening · grid search with 10-fold CV · bootstrap AUC intervals and DeLong tests · inter-model and bootstrap uncertainty · spatial-block, temporal and alternative-sample validation · calibration · SHAP · Sobol · sensitivity of the whole workflow |
 
 ## Key findings
 
-- **All eight models discriminate well** (test AUC 0.930–0.970), and **none is significantly better
-  than another** after Bonferroni correction (smallest adjusted DeLong p = 0.53). Picking "the best
-  model" by AUC alone is not supported.
-- **The models still disagree on the map.** All eight agree on the class of only **67.5%** of pixels,
-  and the inter-model probability range exceeds 0.6 on **28.2%** of the city. Between-model spread
-  (RMS SD 0.169) is larger than within-model bootstrap spread (0.134), so model choice is the main
-  source of uncertainty.
-- **The decision matrix separates robust from fragile hotspots.** 32.1% of Kuala Lumpur is a
-  high-agreement hotspot and 31.2% a low-agreement hotspot. At held-out test points, the ensemble is
-  **95.7% accurate in high-agreement areas versus 85.7% in low-agreement areas**, so the uncertainty
-  layer tells users where the map is reliable.
-- **Results hold up out of sample.** Spatial-block CV AUC 0.887–0.968; trained on 2017–2022 events,
-  the ensemble detects **92.9% of the 42 new events reported in 2023–2025** (AUC 0.951).
-- **Elevation dominates every model** (27–76% of mean |SHAP|), followed by NDVI, distance to river,
-  TWI and monthly rainfall. Elevation baselines and elevation-matched non-flood samples are reported
-  openly to show how much of the skill comes from terrain contrast.
+- **The eight models perform similarly.** Test AUC is 0.930–0.970, and no pair differs significantly after Bonferroni
+  correction (smallest adjusted DeLong p = 0.528).
+- **Similar AUC does not mean the same map.** All eight models agree on the class of 67.5% of pixels, and the
+  inter-model probability range exceeds 0.6 on 28.2%. The between-model SD (RMS 0.169) is larger than the bootstrap SD
+  (RMS 0.134).
+- **Predictions are more accurate where the matrix shows high agreement.** With cross-validated predictions at all 512
+  points, accuracy is 97.6% (95% CI 95.6–98.7%) at 414 high-agreement points and 86.7% (78.6–92.1%) at 98 low-agreement
+  points. A simpler rule based on the distance from the threshold alone, |p − 0.5|, gives the same accuracies, and adding
+  σ<sub>tot</sub> does not improve error detection (likelihood-ratio p = 0.56).
+- **Elevation explains most of the discrimination.** It has 26.8–75.8% of the mean |SHAP| and is the top factor in all
+  eight models. Logistic regression on elevation alone reaches AUC 0.956 in spatial-block CV and 0.952 in the temporal
+  test, close to the eight models (0.887–0.968 and 0.945–0.954).
+- **The result depends strongly on the non-flood sample.** With elevation-matched non-flood points, test AUC falls to
+  0.763–0.882, elevation is no longer the top factor in any model, and only 23.0% of the city keeps its decision-matrix
+  category (31.9% with random non-flood points). Changing the DEM has little effect (90.6% unchanged); removing the
+  rainfall factors has a moderate one (78.4% unchanged).
 
 ## Workflow
 
 ```mermaid
 flowchart LR
-    A["<b>1. Data preparation</b><br/>512 inventory points<br/>14 factor rasters, 30 m"] --> B["<b>2. Factor screening</b><br/>VIF &lt; 10<br/>18 → 14 factors"]
-    B --> C["<b>3. Model development</b><br/>8 models<br/>grid search, 10-fold CV"]
-    C --> D["<b>4. Evaluation & mapping</b><br/>AUC + bootstrap CI<br/>DeLong tests, maps"]
-    D --> E["<b>5. Uncertainty</b><br/>inter-model + bootstrap<br/>σ_tot, decision matrix"]
+    A["<b>1. Data preparation</b><br/>512 points<br/>14 factors, 30 m"] --> B["<b>2. Factor screening</b><br/>VIF<br/>18 to 14 factors"]
+    B --> C["<b>3. Model development</b><br/>8 models, grid search<br/>10-fold CV"]
+    C --> D["<b>4. Evaluation and mapping</b><br/>AUC, DeLong tests<br/>susceptibility maps"]
+    D --> E["<b>5. Uncertainty</b><br/>inter-model, bootstrap<br/>decision matrix"]
     E --> F["<b>6. Validation</b><br/>spatial, temporal<br/>calibration, baselines"]
     F --> G["<b>7. Interpretation</b><br/>SHAP, Sobol"]
+    G --> H["<b>Sensitivity analysis</b><br/>non-flood sample, DEM<br/>rainfall factors"]
 ```
 
 ## Results
 
-### Model performance on the held-out test set (154 points)
+### Test-set performance (154 points)
 
 | Model | Precision | Recall | F1 | Accuracy | AUC [95% CI] |
 |---|---:|---:|---:|---:|---|
-| Random Forest | 0.952 | 0.963 | 0.958 | 0.955 | **0.970** [0.939–0.994] |
+| Random Forest | 0.952 | 0.963 | 0.958 | 0.955 | 0.970 [0.939–0.994] |
 | CatBoost | 0.951 | 0.951 | 0.951 | 0.948 | 0.967 [0.936–0.992] |
-| Logistic Regression | 0.906 | 0.939 | 0.922 | 0.916 | 0.967 [0.933–0.992] |
-| XGBoost | 0.963 | 0.963 | **0.963** | **0.961** | 0.965 [0.928–0.993] |
-| GAM | 0.895 | 0.939 | 0.917 | 0.909 | 0.965 [0.932–0.991] |
-| MLP | 0.918 | 0.951 | 0.934 | 0.929 | 0.960 [0.924–0.989] |
+| XGBoost | 0.963 | 0.963 | 0.963 | 0.961 | 0.965 [0.928–0.993] |
 | SVM | 0.918 | 0.951 | 0.934 | 0.929 | 0.958 [0.921–0.988] |
+| Logistic Regression | 0.906 | 0.939 | 0.922 | 0.916 | 0.967 [0.933–0.992] |
+| MLP | 0.918 | 0.951 | 0.934 | 0.929 | 0.960 [0.924–0.989] |
 | KNN | 0.867 | 0.951 | 0.907 | 0.896 | 0.930 [0.883–0.967] |
+| GAM | 0.895 | 0.939 | 0.917 | 0.909 | 0.965 [0.932–0.991] |
 
-### Validation beyond a random split (AUC)
+### Validation (AUC)
 
-| Model | Random CV | Spatial-block CV | Temporal test (2023–25) |
-|---|---:|---:|---:|
-| Random Forest | 0.977 | 0.955 | 0.946 |
-| CatBoost | 0.979 | 0.968 | 0.946 |
-| XGBoost | 0.975 | 0.953 | 0.950 |
-| SVM | 0.965 | 0.926 | 0.950 |
-| Logistic Regression | 0.972 | 0.962 | 0.953 |
-| MLP | 0.966 | 0.951 | 0.953 |
-| KNN | 0.937 | 0.887 | 0.929 |
-| GAM | 0.971 | 0.952 | 0.951 |
+| Model | Random CV | Spatial-block CV | Temporal test (2023–2025) | Temporal test, 500 m buffer | Random non-flood | Elevation-matched non-flood |
+|---|---:|---:|---:|---:|---:|---:|
+| Random Forest | 0.977 | 0.955 | 0.946 | 0.936 | 0.889 | 0.882 |
+| CatBoost | 0.979 | 0.968 | 0.945 | 0.939 | 0.900 | 0.857 |
+| XGBoost | 0.975 | 0.953 | 0.950 | 0.939 | 0.898 | 0.848 |
+| SVM | 0.965 | 0.926 | 0.952 | 0.950 | 0.860 | 0.808 |
+| Logistic Regression | 0.972 | 0.962 | 0.947 | 0.950 | 0.884 | 0.835 |
+| MLP | 0.966 | 0.951 | 0.954 | 0.935 | 0.878 | 0.763 |
+| KNN | 0.937 | 0.887 | 0.945 | 0.939 | 0.839 | 0.778 |
+| GAM | 0.971 | 0.952 | 0.951 | 0.955 | 0.894 | 0.827 |
+| *Elevation only (LR)* | – | 0.956 | 0.952 | 0.952 | 0.777 | 0.518 |
 
-### Susceptibility maps from the eight models
+In the temporal test the models are tuned and trained on 2017–2022 events only. The ensemble mean has AUC 0.948 and
+detects 92.9% of the 42 events of 2023–2025; with training points within 500 m of a test point removed, 0.945 and 90.5%.
 
-<img src="outputs/figures/susceptibility_maps.png" alt="Susceptibility maps from eight models">
+### Susceptibility maps
+
+<img src="outputs/figures/susceptibility_maps.png" alt="Susceptibility maps from the eight models">
 
 ### Uncertainty
 
-Inter-model and bootstrap uncertainty (100 refits per model) are combined with the law of total variance,
+Inter-model and bootstrap uncertainty (100 refits per model) are combined by the law of total variance,
 
-$$\sigma_{tot}^2 = \sigma_{IM}^2 + \frac{1}{M}\sum_{m=1}^{M} \sigma_{BS,m}^2 ,$$
+$$\sigma_{tot}^2 = \sigma_{IM}^2 + \frac{1}{M}\sum_{m=1}^{M} \sigma_{BS,m}^2$$
 
-and a pixel is classed as **high-agreement** when $|\bar{p} - 0.5| \ge 1.96\,\sigma_{tot}$.
+and a pixel is **high-agreement** when $|\bar{p} - 0.5| \ge 1.96\,\sigma_{tot}$.
 
 <img src="outputs/figures/intermodel_uncertainty.png" alt="Ensemble mean and inter-model uncertainty maps">
 
-### Explainability
+| Category | Area (km²) | Share |
+|---|---:|---:|
+| High-agreement hotspot | 77.53 | 32.1% |
+| Low-agreement hotspot | 75.44 | 31.2% |
+| High-agreement low susceptibility | 59.15 | 24.5% |
+| Low-agreement low susceptibility | 29.51 | 12.2% |
+
+### Interpretation
 
 <p>
   <img src="outputs/figures/shap_importance.png" width="49%" alt="SHAP factor importance">
   <img src="outputs/figures/sobol_S1_ST.png" width="49%" alt="Sobol first-order and total indices">
 </p>
 
+Elevation shares depend on the SHAP explainer: with KernelExplainer in place of TreeExplainer they rise from 45.8% to
+59.6% (Random Forest) and from 51.8% to 78.4% (XGBoost), with elevation still first.
+
+### Sensitivity of the whole workflow
+
+| Analysis | Test AUC | Hotspot, p̄ > 0.5 | High-agreement hotspot | Same category as main | Elevation first by SHAP |
+|---|---:|---:|---:|---:|---:|
+| Main analysis | 0.930–0.970 | 63.3% | 32.1% | 100% | 8/8 |
+| Random non-flood | 0.839–0.900 | 20.3% | 3.7% | 31.9% | 6/8 |
+| Elevation-matched non-flood | 0.763–0.882 | 24.8% | 3.1% | 23.0% | 0/8 |
+| Copernicus DEM | 0.923–0.964 | 61.1% | 31.1% | 90.6% | 8/8 |
+| Without rainfall factors | 0.935–0.970 | 65.5% | 40.0% | 78.4% | 8/8 |
+
+<img src="outputs/figures/workflow_sensitivity_maps.png" alt="Ensemble mean and decision matrix under four alternatives">
+
 <details>
-<summary><b>More figures</b> (click to expand)</summary>
+<summary><b>More figures</b></summary>
 
 | Figure | Description |
 |---|---|
 | ![](outputs/figures/flood_inventory.png) | Flood inventory |
-| ![](outputs/figures/auc_comparison.png) | Test AUC with bootstrap CIs and distributions |
-| ![](outputs/figures/class_areas.png) | Susceptibility class areas by model |
-| ![](outputs/figures/bootstrap_uncertainty_maps.png) | Bootstrap uncertainty per model |
-| ![](outputs/figures/decision_matrix_rules.png) | Decision matrix under alternative rules |
-| ![](outputs/figures/validation.png) | Spatial and temporal validation |
-| ![](outputs/figures/reliability_curves.png) | Calibration (reliability) curves |
-| ![](outputs/figures/shap_summaries.png) | SHAP summaries for all models |
+| ![](outputs/figures/auc_comparison.png) | Test AUC with bootstrap intervals |
+| ![](outputs/figures/class_areas.png) | Susceptibility class areas |
+| ![](outputs/figures/bootstrap_uncertainty_maps.png) | Bootstrap uncertainty of each model |
+| ![](outputs/figures/decision_matrix_rules.png) | Decision matrix under other rules |
+| ![](outputs/figures/validation.png) | Spatial and temporal validation, accuracy by agreement class |
+| ![](outputs/figures/reliability_curves.png) | Reliability curves |
+| ![](outputs/figures/shap_summaries.png) | SHAP summaries |
 | ![](outputs/figures/importance_agreement.png) | Agreement of factor importance between models |
 | ![](outputs/figures/sobol_S2.png) | Second-order Sobol indices |
-| ![](outputs/figures/sobol_interactions.png) | Factor interactions |
+| ![](outputs/figures/sobol_interactions.png) | Sobol interactions |
 
 </details>
 
@@ -134,43 +157,41 @@ All result tables are in [`outputs/tables`](outputs/tables).
 ## Repository structure
 
 ```
-├── Flash_Flood_Susceptibility_KL.ipynb   full workflow (phases 1–7), with outputs
-├── requirements.txt                      pinned package versions
-├── data/
-│   └── README.md                         description of the input data (not redistributed)
+├── Flash_Flood_Susceptibility_KL.ipynb   full workflow with saved outputs
+├── requirements.txt                      package versions of the saved run
+├── data/README.md                        description of the input data (not redistributed)
 └── outputs/
-    ├── figures/                          all figures produced by the notebook
-    └── tables/                           all result tables (CSV)
+    ├── figures/                          figures produced by the notebook
+    └── tables/                           result tables (CSV)
 ```
 
-## Reproducing the results
+## How to run
 
-1. Install Python 3.12 or later and the packages:
+1. Install Python 3.11 and the packages:
    ```bash
    pip install -r requirements.txt
    ```
-2. Place the input data as described in [`data/README.md`](data/README.md):
+2. Put the input data in the `data` folder as described in [`data/README.md`](data/README.md):
    ```
    data/points/FinalFloodPoints_512.shp   (with .shx, .dbf and .prj)
    data/factors/<factor>.tif              the 14 conditioning factors
+   data/alt_dem/Copernicus_DSM_COG_10_N03_00_E101_00_DEM.tif   alternative DEM (sensitivity analysis)
+   data/removed_factors/<factor>.tif      optional: the four rainfall factors removed by the VIF screening
    ```
-3. Open the notebook from the repository root and run all cells from top to bottom.
+3. Open the notebook from this folder and run all cells from top to bottom.
 
-A full run takes about 40 minutes on a laptop (most of it is the bootstrap in Step 5.2). Fixed random
-seeds and the pinned versions give the same results on every run. The GeoTIFF maps written to
-`outputs/maps/` are not tracked here because of their size.
+A full run takes about 2 hours on a laptop with two cores (less with more cores); the slowest steps are the bootstrap
+(Step 5.2), the cross-validated check of the decision matrix (Step 6.8) and the sensitivity analysis at the end. Tables,
+maps (GeoTIFF) and figures are saved in `outputs/`; the GeoTIFF maps are not stored in this repository because of their
+size. Random seeds are fixed, and `requirements.txt` lists the package versions of the saved run.
 
 ## Data availability
 
-Flood records are from the Department of Irrigation and Drainage (DID) Malaysia
-(https://www.water.gov.my). The DEM is from the Department of Survey and Mapping Malaysia (JUPEM).
-The input layers are not redistributed in this repository; they are available from the corresponding
-author on reasonable request.
+The input data are not redistributed. Flood records are available from the Department of Irrigation and Drainage (DID)
+Malaysia (https://www.water.gov.my). The Copernicus GLO-30 DEM is openly available (European Space Agency, 2021;
+https://doi.org/10.5069/G9028PQB). The other layers are available from the corresponding author on reasonable request;
+see [`data/README.md`](data/README.md).
 
-## Citation
+## Citation and licence
 
-The citation will be added here once the paper is published.
-
----
-
-<sub>© Abdulwaheed Tella. Shared for peer-review purposes only. All rights reserved.</sub>
+The paper citation, the Zenodo DOI and the licence will be added when the repository is made public.

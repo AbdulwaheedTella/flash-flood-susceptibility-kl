@@ -1,0 +1,6 @@
+analysis,test AUC,"hotspot, p̄ > 0.5 (%)",high-agreement hotspot (%),low-agreement total (%),same category as main (%),same side of 0.5 as main (%),r with main ensemble mean,elevation SHAP share (%),elevation first by SHAP,elevation ST,elevation first by ST
+main analysis,0.930–0.970,63.309,32.087,43.434,100.0,100.0,1.0,26.8–75.8,8/8,0.39–0.99,8/8
+random non-flood,0.839–0.900,20.277,3.689,52.377,31.862,55.811,0.623,16.2–26.0,6/8,0.23–0.39,5/8
+elevation-matched non-flood,0.763–0.882,24.769,3.058,71.022,22.977,53.277,0.355,1.4–9.5,0/8,0.01–0.31,0/8
+Copernicus DEM,0.923–0.964,61.133,31.119,44.123,90.594,96.334,0.985,25.6–69.9,8/8,0.40–0.99,8/8
+without rainfall factors,0.935–0.970,65.475,40.038,35.901,78.351,96.64,0.979,31.1–77.5,8/8,0.47–0.98,8/8

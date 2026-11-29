@@ -1,0 +1,5 @@
+rule,group,points,errors,accuracy (%),95% CI low (%),95% CI high (%),Brier score
+σ_tot rule (adopted),high agreement,414,10,97.585,95.611,98.683,0.025
+σ_tot rule (adopted),low agreement,98,13,86.735,78.617,92.081,0.125
+|p − 0.5| alone,high agreement,414,10,97.585,95.611,98.683,0.025
+|p − 0.5| alone,low agreement,98,13,86.735,78.617,92.081,0.126

@@ -1,0 +1,41 @@
+analysis,model,test AUC,elevation SHAP share (%),top SHAP factor,second SHAP factor,elevation ST,top ST factor
+main analysis,Random Forest,0.97,45.77,Elevation,3hourly,0.91,Elevation
+main analysis,CatBoost,0.967,52.302,Elevation,NDVI,0.978,Elevation
+main analysis,XGBoost,0.965,51.825,Elevation,TWI,0.986,Elevation
+main analysis,SVM,0.958,47.656,Elevation,DrainageDensity,0.536,Elevation
+main analysis,Logistic Regression,0.967,75.784,Elevation,NDVI,0.893,Elevation
+main analysis,MLP,0.96,46.775,Elevation,DrainageDensity,0.55,Elevation
+main analysis,KNN,0.93,26.768,Elevation,DrainageDensity,0.392,Elevation
+main analysis,GAM,0.965,70.726,Elevation,NDVI,0.845,Elevation
+random non-flood,Random Forest,0.889,18.325,Elevation,1hourly,0.336,Elevation
+random non-flood,CatBoost,0.9,18.769,Elevation,1hourly,0.386,Elevation
+random non-flood,XGBoost,0.898,19.049,Elevation,1hourly,0.368,Elevation
+random non-flood,SVM,0.86,25.969,Elevation,1hourly,0.377,Elevation
+random non-flood,Logistic Regression,0.884,18.367,1hourly,Elevation,0.255,1hourly
+random non-flood,MLP,0.878,21.64,Elevation,1hourly,0.394,Elevation
+random non-flood,KNN,0.839,16.231,Elevation,DrainageDensity,0.327,DrainageDensity
+random non-flood,GAM,0.894,18.748,1hourly,Elevation,0.235,1hourly
+elevation-matched non-flood,Random Forest,0.882,2.911,1hourly,3hourly,0.028,1hourly
+elevation-matched non-flood,CatBoost,0.857,7.406,1hourly,3hourly,0.14,1hourly
+elevation-matched non-flood,XGBoost,0.848,9.493,1hourly,NDVI,0.149,1hourly
+elevation-matched non-flood,SVM,0.808,5.172,1hourly,MonthlyRainfall,0.195,1hourly
+elevation-matched non-flood,Logistic Regression,0.835,1.39,1hourly,3hourly,0.008,1hourly
+elevation-matched non-flood,MLP,0.763,5.679,1hourly,NDVI,0.307,NDVI
+elevation-matched non-flood,KNN,0.778,5.859,1hourly,NDVI,0.281,DistanceToRiver
+elevation-matched non-flood,GAM,0.827,2.431,1hourly,3hourly,0.016,1hourly
+Copernicus DEM,Random Forest,0.964,43.911,Elevation,3hourly,0.874,Elevation
+Copernicus DEM,CatBoost,0.953,50.477,Elevation,NDVI,0.986,Elevation
+Copernicus DEM,XGBoost,0.948,50.224,Elevation,TWI,0.934,Elevation
+Copernicus DEM,SVM,0.947,48.0,Elevation,DrainageDensity,0.531,Elevation
+Copernicus DEM,Logistic Regression,0.956,69.92,Elevation,DistanceToRoad,0.882,Elevation
+Copernicus DEM,MLP,0.939,46.576,Elevation,NDVI,0.575,Elevation
+Copernicus DEM,KNN,0.923,25.569,Elevation,DrainageDensity,0.397,Elevation
+Copernicus DEM,GAM,0.954,62.785,Elevation,DistanceToRoad,0.809,Elevation
+without rainfall factors,Random Forest,0.968,52.311,Elevation,DrainageDensity,0.926,Elevation
+without rainfall factors,CatBoost,0.97,52.426,Elevation,NDVI,0.98,Elevation
+without rainfall factors,XGBoost,0.96,52.302,Elevation,NDVI,0.966,Elevation
+without rainfall factors,SVM,0.965,68.84,Elevation,NDVI,0.849,Elevation
+without rainfall factors,Logistic Regression,0.966,77.473,Elevation,NDVI,0.913,Elevation
+without rainfall factors,MLP,0.96,66.301,Elevation,NDVI,0.821,Elevation
+without rainfall factors,KNN,0.935,31.071,Elevation,DrainageDensity,0.469,Elevation
+without rainfall factors,GAM,0.966,73.443,Elevation,NDVI,0.891,Elevation

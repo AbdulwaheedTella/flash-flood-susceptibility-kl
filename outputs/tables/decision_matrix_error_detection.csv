@@ -1,0 +1,6 @@
+,0
+"AUC for errors, |p − 0.5|",0.7401
+"AUC for errors, |p − 0.5| / σ_tot",0.7311
+"AUC for errors, σ_tot",0.7221
+likelihood-ratio test for adding σ_tot (p),0.5615
+σ_tot coefficient (per 0.1),-0.2318

@@ -1,0 +1,11 @@
+model,AUC,accuracy,new events detected (%),"AUC, events > 500 m"
+Random Forest,0.936,0.929,90.476,0.932
+CatBoost,0.939,0.929,90.476,0.942
+XGBoost,0.939,0.929,90.476,0.946
+SVM,0.95,0.917,92.857,0.932
+Logistic Regression,0.95,0.917,92.857,0.933
+MLP,0.935,0.869,90.476,0.948
+KNN,0.939,0.905,95.238,0.942
+GAM,0.955,0.917,92.857,0.942
+Ensemble mean,0.945,0.929,90.476,0.938
+Elevation only (LR),0.952,0.929,90.476,0.944
