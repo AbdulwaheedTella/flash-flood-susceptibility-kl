@@ -194,6 +194,21 @@ Malaysia (https://www.water.gov.my). The Copernicus GLO-30 DEM is openly availab
 https://doi.org/10.5069/G9028PQB). The other layers are available from the corresponding author on reasonable request;
 see [`data/README.md`](data/README.md).
 
-## Citation and licence
+## What the 25 November 2026 version adds
 
-The paper citation, the Zenodo DOI and the licence will be added when the repository is made public.
+- **Factor screening of all 18 candidates** (Step 2): all seven rainfall factors have VIF > 10; after removing the four
+  longer-duration ones, the largest VIF among the other factors is 3.39 (`vif_18_factors.csv`).
+- **Stricter temporal test** (Step 6.2): VIF screening and hyperparameter tuning are repeated with the 2017–2022 points
+  only, the test is repeated after removing the 138 training points within 500 m of a test point, and elevation-only
+  logistic regression is added as a baseline.
+- **Class areas** (Step 4.4): a standard-deviation scheme (map mean ± 0.5 SD) replaces the fixed probability breaks.
+- **Checks of the decision matrix** (Steps 5.4 and 6.8): comparison with a rule based on |p − 0.5| alone (96.6% of
+  pixels agree), and cross-validated predictions at all 512 points with a test of whether σ<sub>tot</sub> helps to detect
+  errors.
+- **SHAP explainer comparison** (Step 7.1): KernelExplainer against TreeExplainer for Random Forest and XGBoost.
+- **City-wide Sobol analysis** (Step 7.4): factors are sampled from all 254,799 pixels; the training-point and uniform
+  designs are kept for comparison.
+- **Numbers quoted in the manuscript** (Step 7.5) and **sensitivity of the whole workflow** to the non-flood sample, the
+  DEM and the rainfall factors (final section).
+- **Run record**: the notebook prints the Python and package versions used, and 95% Wilson intervals are reported for
+  accuracies.
